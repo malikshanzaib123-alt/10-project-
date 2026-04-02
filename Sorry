@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+        }
+        .page { display: none; padding: 20px; animation: fadeIn 1.5s; }
+        .active { display: block; }
+        
+        /* Buttons */
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background-color: #ff4d4d;
+            border: none;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #ff3333; transform: scale(1.1); }
+
+        /* Typography */
+        h1 { font-size: 3rem; color: #ff4d4d; text-shadow: 2px 2px 10px rgba(255, 77, 77, 0.5); }
+        p { font-size: 1.5rem; line-height: 1.6; }
+
+        /* Image Placeholder */
+        .couple-box {
+            border: 5px solid #fff;
+            padding: 10px;
+            display: inline-block;
+            border-radius: 15px;
+        }
+        .placeholder-text { font-style: italic; color: #aaa; margin-top: 10px; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="page active">
+        <h1>Welcome to My Heart</h1>
+        <p>A small surprise is waiting for you...</p>
+        <button onclick="nextPage(2)">Press Enter</button>
+    </div>
+
+    <div id="page2" class="page">
+        <h1>I am So Sorry! 🌹</h1>
+        <p>Mera irada tumhara dil dukhana nahi tha.<br>Please mujhe maaf kar do, tumhare bina sab adhoora hai.</p>
+        <button onclick="nextPage(3)">See Something Special</button>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="couple-box">
+            <img src="https://via.placeholder.com/400x500/000000/FFFFFF?text=Shani+%26+Saba+in+Black" alt="Couple in Black" style="width:100%; max-width:400px; border-radius:10px;">
+        </div>
+        <p><strong>Saba & Shani</strong></p>
+        <div class="placeholder-text">(Note: Is jagah apni wo picture lagayein jismein names likhe hon)</div>
+        <br>
+        <button onclick="nextPage(4)">Last Message</button>
+    </div>
+
+    <div id="page4" class="page">
+        <h1>My Promise to You ❤️</h1>
+        <p>"Tum meri zindagi ki wo khushi ho jise main kabhi khona nahi chahta.<br>
+        Hamesha mere sath rehna, kyunke tumhare bina meri duniya fiki hai."</p>
+        <p style="font-size: 2rem;">I Love You!</p>
+    </div>
+
+    <script>
+        function nextPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+    </script>
+</body>
+</html>
